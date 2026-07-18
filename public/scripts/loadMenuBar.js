@@ -1,5 +1,6 @@
 let loggedIn;
 let menuBarListExpanded;
+let userElementExpanded;
 
 async function getmenuBarData() {
     let response = await fetch("/loggedIn");
@@ -127,8 +128,6 @@ function addmenuBarLoginElement(container) {
     container.prepend(loginContainer);
 }
 
-let userElementVisible = false;
-
 function addmenuBarUserElement(container, data) {
     let PFP = document.createElement("img");
     PFP.classList.add("menuBarPFP", "PFP");
@@ -173,6 +172,7 @@ function addmenuBarUserElement(container, data) {
 
     let userContainer = document.createElement("div");
     userContainer.classList.add("menuBarItem", "right");
+    userElementExpanded = false;
     userContainer.append(userLink, profileLink, logoutLink);
 
     container.prepend(userContainer);
@@ -180,23 +180,16 @@ function addmenuBarUserElement(container, data) {
 
 function clickHandler(event) {
 
+    console.log(event.target);
+
     if (loggedIn) {
         
-        if (event.target.id === "userElement" && !userElementVisible) {
-            let profileLink = document.getElementById("userMenuProfileLink");
-            let logoutLink = document.getElementById("userMenuLogoutLink");
-        
-            profileLink.style.display = "flex";
-            logoutLink.style.display = "flex";
-            userElementVisible = true;
-        } else {
-        
-            let profileLink = document.getElementById("userMenuProfileLink");
-            let logoutLink = document.getElementById("userMenuLogoutLink");
-        
-            profileLink.style.display = "none";
-            logoutLink.style.display = "none";
-            userElementVisible = false;
+        if (event.target.id === "userElement") {
+            toggleUserElement();
+        }
+
+        if (event.target.closest("#main") && userElementExpanded) {
+            toggleUserElement();
         }
     }
 
@@ -204,9 +197,19 @@ function clickHandler(event) {
         toggleMenuBarList();
     }
 
-    if (event.target.id === "main" && menuBarListExpanded) {
-        toggleMenuBarList();
+    if (event.target.closest("#main") && menuBarListExpanded) {
+        toggleMenuBarList();        
     }
+}
+
+function toggleUserElement() {
+    let profileLink = document.getElementById("userMenuProfileLink");
+    let logoutLink = document.getElementById("userMenuLogoutLink");
+
+    profileLink.classList.toggle("visible");
+    logoutLink.classList.toggle("visible");
+    userElementExpanded = !userElementExpanded;
+
 }
 
 function toggleMenuBarList() {
