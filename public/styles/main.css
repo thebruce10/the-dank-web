@@ -125,7 +125,6 @@ button:active {
                 height: 50px;
                 background-color: #12121C;
                 border: 1px solid #242438;
-
             }
 
             .menuBarLink.userMenuItem {
@@ -182,6 +181,54 @@ button:active {
             .menuBarButton:active {
                 background-color: #000;
             }
+
+            .searchForm {
+                display: flex;
+                flex-direction: row;
+                color: #FFF;
+                align-items: center;
+                height: 50px;
+                background-color: #12121C;
+                border: 1px solid #242438;
+
+
+                .searchInput {
+                    height: 50px;
+                    background: none;
+                    border: none;
+                    border-radius: 0px;
+
+                    width: 0px;
+                    padding-left: 0px;
+                    padding-right: 0px;
+                    transition: width 0.1s ease-in-out, padding 0.1s ease-in-out;
+                }
+
+                .searchInput.expanded {
+                    width: 190px;
+                    max-width: 100%;
+                    padding-left: 10px;
+                    padding-right: 10px;
+                }
+
+                .searchButton {
+                    height: 50px;
+                    width: 50px;
+                    background-color: #12121C;
+                    border: none;
+                    border-radius: 0px;
+                }
+
+                .searchButton:hover {
+                    background-color: #242438;
+                }
+
+                .searchButton:active {
+                    background-color: #000;
+                }
+            }
+
+            
         }
     }
 
@@ -343,7 +390,20 @@ main {
                     border: none;
                 }
 
-                .menuBarLink.bordered {
+                .searchForm {
+                    height: 100%;
+                    border: none;
+
+                    .searchInput {
+                        height: 100%;
+                    }
+
+                    .searchButton {
+                        height: 100%;
+                    }
+                }
+
+                .bordered {
                     border: 1px solid #242438;
                 }
             }

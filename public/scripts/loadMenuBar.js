@@ -1,6 +1,7 @@
 let loggedIn;
 let menuBarListExpanded;
 let userElementExpanded;
+let searchExpanded;
 
 async function getmenuBarData() {
     let response = await fetch("/loggedIn");
@@ -47,18 +48,30 @@ function addmenuBarLogoElement(container) {
 }
 
 function addmenuBarSearchElement(container) {
-    let searchText = document.createElement("span");
-    searchText.classList.add("menuBarText");
-    searchText.innerText = "Search";
+    let searchInput = document.createElement("input");
+    searchInput.classList.add("searchInput");
+    searchInput.id = "searchInput";
+    searchInput.placeholder = "Search for anything...";
+    searchInput.form = "searchForm";
+    searchExpanded = false;
+
+    let searchButton = document.createElement("button");
+    searchButton.classList.add("searchButton");
+    searchButton.id = "searchButton";
+    searchButton.innerText = "\u{1F50E}";
+    searchButton.type = "submit";
+    searchButton.form = "searchForm";
     
-    let searchLink = document.createElement("a");
-    searchLink.classList.add("menuBarLink");
-    searchLink.href = "/search.html";
-    searchLink.append(searchText);
+    let searchForm = document.createElement("form");
+    searchForm.classList.add("searchForm", "bordered");
+    searchForm.id = "searchForm";
+    searchForm.append(searchInput, searchButton);
+    searchForm.addEventListener("submit", searchSubmit);
 
     let searchContainer = document.createElement("li");
     searchContainer.classList.add("menuBarItem", "right");
-    searchContainer.append(searchLink);
+    searchContainer.id = "searchContainer";
+    searchContainer.append(searchForm);
 
     container.prepend(searchContainer);
 }
@@ -172,6 +185,7 @@ function addmenuBarUserElement(container, data) {
 
     let userContainer = document.createElement("div");
     userContainer.classList.add("menuBarItem", "right");
+    userContainer.id = "userContainer";
     userElementExpanded = false;
     userContainer.append(userLink, profileLink, logoutLink);
 
@@ -180,15 +194,13 @@ function addmenuBarUserElement(container, data) {
 
 function clickHandler(event) {
 
-    console.log(event.target);
-
     if (loggedIn) {
         
         if (event.target.id === "userElement") {
             toggleUserElement();
         }
 
-        if (event.target.closest("#main") && userElementExpanded) {
+        if (!event.target.closest("#userContainer") && userElementExpanded) {
             toggleUserElement();
         }
     }
@@ -198,7 +210,12 @@ function clickHandler(event) {
     }
 
     if (event.target.closest("#main") && menuBarListExpanded) {
-        toggleMenuBarList();        
+        toggleMenuBarList();
+    }
+
+    if (!event.target.closest("#searchContainer") && searchExpanded) {
+        searchInput.classList.remove("expanded");
+        searchExpanded = false;
     }
 }
 
@@ -221,6 +238,23 @@ function toggleMenuBarList() {
 
     let main = document.getElementById("main");
     main.classList.toggle("dark");
+}
+
+function searchSubmit(event) {
+    event.preventDefault();
+
+    if (searchExpanded) {
+        let searchInput = document.getElementById("searchInput");
+        let searchTerm = encodeURIComponent(searchInput.value.trim());
+        window.location.href = "/search.html?term=" + searchTerm;
+
+    } else {
+        let searchInput = document.getElementById("searchInput");
+        searchInput.classList.add("expanded");
+
+        searchExpanded = true;
+    }
+
 }
 
 async function logout() {
