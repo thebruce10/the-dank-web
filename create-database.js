@@ -9,7 +9,9 @@ db.run(`
         USERNAME VARCHAR(64) UNIQUE,
         EMAIL VARCHAR(320),
         PASSWORD VARCHAR(128),
-        ADMIN BOOLEAN
+        ADMIN BOOLEAN,
+        ABOUT VARCHAR(1024),
+        PFP VARCHAR(1024)
     );
 `);
 

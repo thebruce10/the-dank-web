@@ -12,7 +12,7 @@ const app = express();
 
 db.connect("the-dank-web.db"); // Connect to the database
 
-const port = 3000;
+const port = process.env.NODE_PORT || 3000;
 
 
 function createHash(plainText) {
@@ -235,6 +235,22 @@ app.all(
 
         res.json(responseMessage);
     
+    }
+);
+
+
+app.all(
+    "/meme",
+    (req, res)=> {
+        let id = req.query.id;
+
+
+        let data = db.run(
+            "SELECT MEMES.ID, USER_ID, USERNAME, TITLE, MEME, POSTED, REPORTED FROM MEMES JOIN USERS ON USERS.ID = USER_ID WHERE MEMES.ID =?;",
+            [id]
+        );
+
+        res.json(data);
     }
 );
 
